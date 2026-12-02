@@ -89,6 +89,11 @@ class ChromecastMemoryBenchmarkHelper {
             selectDevice(deviceName)
             waitForConnection()
             castVideo(actionWait)
+            repeat(4) {
+                if (device.hasObject(By.res(VIDEO_LIST_RES)) && !device.hasObject(By.res(WATCH_NOW_RES))) return@repeat
+                device.pressBack()
+                Thread.sleep(3_000)
+            }
         } else {
             Thread.sleep(actionWait)
         }
@@ -164,13 +169,26 @@ class ChromecastMemoryBenchmarkHelper {
         }
         video!!.click()
 
-        val watchNow = device.wait(Until.findObject(By.res(WATCH_NOW_RES)), UI_TIMEOUT)
-        if (watchNow == null) {
-            fail("Watch Now button not found")
+        for (attempt in 1..3) {
+            if (device.wait(Until.findObject(By.desc(CAST_BUTTON_CONNECTED_DESC)), CONNECTION_TIMEOUT) == null) {
+                fail("Cast session not connected before Watch Now")
+            }
+            Thread.sleep(3_000)
+            val watchNow = device.wait(Until.findObject(By.res(WATCH_NOW_RES)), UI_TIMEOUT)
+            if (watchNow == null) {
+                fail("Watch Now button not found")
+            }
+            watchNow!!.click()
+            Thread.sleep(5_000)
+            // Casting keeps the details page; local playback opens the phone's player instead.
+            if (device.findObject(By.res(WATCH_NOW_RES)) != null) {
+                Thread.sleep(actionWait)
+                return
+            }
+            device.pressBack()
+            Thread.sleep(10_000)
         }
-        watchNow!!.click()
-
-        Thread.sleep(actionWait)
+        fail("Watch Now played the video on the phone instead of casting (3 attempts)")
     }
 
     private fun stopCasting() {

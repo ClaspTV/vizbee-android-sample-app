@@ -84,6 +84,12 @@ class ChromecastCastSessionsBenchmarkHelper {
             castVideo(actionWait)
             Thread.sleep(playTime)
             stopCasting()
+            repeat(3) {
+                if (device.findObject(By.res(VIDEO_LIST_RES)) == null) {
+                    device.pressBack()
+                    Thread.sleep(1_000)
+                }
+            }
             val done = Bundle()
             done.putString("status", "disconnected")
             done.putString("session", "$session")
