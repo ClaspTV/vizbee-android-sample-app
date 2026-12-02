@@ -41,7 +41,6 @@ class VideosAdapterWithSimpleRows(context: Context, resource: Int, videoItems: L
 
     private fun ImageView.loadImage(imageUrl: String?) {
         if (!TextUtils.isEmpty(imageUrl)) {
-            Picasso.get().load(imageUrl).into(this)
         }
     }
 

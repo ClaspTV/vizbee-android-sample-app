@@ -84,6 +84,11 @@ class MemoryBenchmarkHelper {
             selectDevice(deviceName)
             waitForConnection()
             castVideo(actionWait)
+            repeat(4) {
+                if (device.hasObject(By.res(VIDEO_LIST_RES)) && !device.hasObject(By.res(WATCH_NOW_RES))) return@repeat
+                device.pressBack()
+                Thread.sleep(3_000)
+            }
         } else {
             val card = device.wait(Until.findObject(By.res(DEVICE_CARD_RES)), DISCOVERY_TIMEOUT)
             if (card == null) {
@@ -150,18 +155,25 @@ class MemoryBenchmarkHelper {
 
     private fun castVideo(actionWait: Long) {
         val video = device.wait(Until.findObject(By.text(FIRST_VIDEO_TITLE)), UI_TIMEOUT)
-        if (video == null) {
-            fail("Video '$FIRST_VIDEO_TITLE' not found in gallery")
-        }
+        if (video == null) { fail("Video '$FIRST_VIDEO_TITLE' not found in gallery") }
         video!!.click()
-
-        val watchNow = device.wait(Until.findObject(By.res(WATCH_NOW_RES)), UI_TIMEOUT)
-        if (watchNow == null) {
-            fail("Watch Now button not found")
+        for (attempt in 1..3) {
+            if (device.wait(Until.findObject(By.desc("Cast button connected")), 60_000) == null) {
+                fail("Cast button not connected before Watch Now")
+            }
+            Thread.sleep(3_000)
+            val watchNow = device.wait(Until.findObject(By.res(WATCH_NOW_RES)), UI_TIMEOUT)
+            if (watchNow == null) { fail("Watch Now button not found") }
+            watchNow!!.click()
+            Thread.sleep(5_000)
+            if (device.findObject(By.res("$PKG:id/exoPlayerView")) == null) {
+                Thread.sleep(actionWait)
+                return
+            }
+            device.pressBack()
+            Thread.sleep(10_000)
         }
-        watchNow!!.click()
-
-        Thread.sleep(actionWait)
+        fail("Watch Now played the video on the phone instead of casting (3 attempts)")
     }
 
     private fun stopCasting() {

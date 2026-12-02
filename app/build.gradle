@@ -69,7 +69,7 @@ dependencies {
     // ---------------------------
 
     // vizbee sender sdk
-    implementation 'tv.vizbee:android-sender-sdk:6.9.16'
+    implementation "tv.vizbee:android-sender-sdk:${findProperty('vizbeeSdkVersion') ?: '6.9.16'}"
     // vizbee homesso sdk
     implementation 'tv.vizbee:android-sender-homesso-sdk:1.0.6'
 

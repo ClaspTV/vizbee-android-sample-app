@@ -84,6 +84,12 @@ class CastSessionsBenchmarkHelper {
             Thread.sleep(playTime)
             stopCasting()
             disconnect()
+            repeat(2) {
+                if (device.findObject(By.res(WATCH_NOW_RES)) != null) {
+                    device.pressBack()
+                    Thread.sleep(1_000)
+                }
+            }
             val done = Bundle()
             done.putString("status", "disconnected")
             done.putString("session", "$session")
@@ -95,15 +101,35 @@ class CastSessionsBenchmarkHelper {
     // --- UI actions ---
 
     private fun clickCastIcon() {
-        val castButton = device.wait(Until.findObject(By.res(CAST_BUTTON_RES)), 10_000)
-        if (castButton == null) {
-            fail("Cast button not found (resource: $CAST_BUTTON_RES)")
+        var castButton = device.wait(Until.findObject(By.res(CAST_BUTTON_RES)), 10_000)
+        if (castButton == null && !device.hasObject(By.res(VIDEO_LIST_RES)) && !device.hasObject(By.res(WATCH_NOW_RES))) {
+            device.pressBack()
+            castButton = device.wait(Until.findObject(By.res(CAST_BUTTON_RES)), 10_000)
         }
-        castButton!!.click()
+        if (castButton != null) castButton.click()
+        else if (device.hasObject(By.res(VIDEO_LIST_RES)) || device.hasObject(By.res(WATCH_NOW_RES))) device.click(device.displayWidth * 211 / 225, device.displayHeight * 29 / 400)
+        else fail("Cast button not found (resource: $CAST_BUTTON_RES)")
     }
 
     private fun selectDevice(deviceName: String) {
-        val list = device.wait(Until.findObject(By.res(DEVICE_LIST_RES)), DISCOVERY_TIMEOUT)
+        var list = device.wait(Until.findObject(By.res(DEVICE_LIST_RES)), 3_000)
+        val stillConnected = device.findObject(By.res(DISCONNECT_BUTTON_RES))
+        if (list == null && stillConnected != null) {
+            stillConnected.click()
+            Thread.sleep(5_000)
+            clickCastIcon()
+        }
+        if (list == null) {
+            list = device.wait(Until.findObject(By.res(DEVICE_LIST_RES)), DISCOVERY_TIMEOUT)
+        }
+        repeat(2) {
+            if (list == null) {
+                device.pressBack()
+                Thread.sleep(5_000)
+                clickCastIcon()
+                list = device.wait(Until.findObject(By.res(DEVICE_LIST_RES)), DISCOVERY_TIMEOUT)
+            }
+        }
         if (list == null) {
             fail("Device list did not appear within ${DISCOVERY_TIMEOUT}ms")
         }
@@ -126,7 +152,14 @@ class CastSessionsBenchmarkHelper {
     }
 
     private fun waitForConnection() {
-        val gallery = device.wait(Until.findObject(By.res(VIDEO_LIST_RES)), CONNECTION_TIMEOUT)
+        var gallery = device.wait(Until.findObject(By.res(VIDEO_LIST_RES)), CONNECTION_TIMEOUT / 2)
+        if (gallery == null && device.findObject(By.res(DISCONNECT_BUTTON_RES)) != null) {
+            device.pressBack()
+            gallery = device.wait(Until.findObject(By.res(VIDEO_LIST_RES)), UI_TIMEOUT)
+        }
+        if (gallery == null) {
+            gallery = device.wait(Until.findObject(By.res(VIDEO_LIST_RES)), CONNECTION_TIMEOUT / 2)
+        }
         if (gallery == null) {
             fail("Video gallery did not reappear after device selection (connection may have failed)")
         }
@@ -157,9 +190,8 @@ class CastSessionsBenchmarkHelper {
     }
 
     private fun disconnect() {
-        val castButton = device.wait(Until.findObject(By.res(CAST_BUTTON_RES)), UI_TIMEOUT)
-        if (castButton != null) {
-            castButton.click()
+        run {
+            clickCastIcon()
             val disconnectButton = device.wait(Until.findObject(By.res(DISCONNECT_BUTTON_RES)), UI_TIMEOUT)
             if (disconnectButton != null) {
                 disconnectButton.click()

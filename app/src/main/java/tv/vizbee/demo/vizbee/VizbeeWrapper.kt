@@ -1,5 +1,8 @@
 package tv.vizbee.demo.vizbee
 
+import org.json.JSONObject
+import tv.vizbee.api.LayoutsConfig
+import tv.vizbee.api.VizbeeOptions
 import android.app.Application
 import android.content.Context
 import android.content.Intent
@@ -36,15 +39,14 @@ object VizbeeWrapper: SessionStateListener {
              */
             val appId = application.getString(R.string.vizbee_app_id)
             val appAdapter = VizbeeAppAdapter()
-            // Enable Vizbee SDK logging
-            VizbeeContext.getInstance().enableVerboseLogging()
 
             // Initialise Vizbee SDK
-            VizbeeContext.getInstance().init(application, appId, appAdapter)
+            val layoutsConfig = LayoutsConfig()
+            layoutsConfig.setPlayerCardConfiguration(JSONObject("{\"firstPlayerCard\":{\"default\":\"extended\"},\"shouldSuppressPlayerCard\":{\"default\":\"yes\"},\"shouldShowPlayerCardForNewVideo\":{\"default\":\"no\"}}"))
+            val options = VizbeeOptions.Builder().enableProduction(true).setLayoutsConfig(layoutsConfig).build()
+            VizbeeContext.getInstance().init(application, appId, appAdapter, options)
 
 
-            // Initialise HomeSSO
-            VizbeeHomeSSOManager.initialize(application.applicationContext, VizbeeHomeSSOAdapter())
 
             /*
              * Setup session manager
