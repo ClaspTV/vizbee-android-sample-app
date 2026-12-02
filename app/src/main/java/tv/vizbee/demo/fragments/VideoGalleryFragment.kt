@@ -30,7 +30,7 @@ class VideoGalleryFragment : BaseFragment() {
 
 
     private fun getVideoAdapter(context: Context): BaseVideosAdapter {
-        val videoList: List<VideoItem> = VideoStoreFactory.mainVideoStoreList
+        val videoList: List<VideoItem> = List(10) { VideoStoreFactory.mainVideoStoreList }.flatten()
         return VideosAdapterWithSimpleRows(
             context,
             R.layout.video_list_item, videoList

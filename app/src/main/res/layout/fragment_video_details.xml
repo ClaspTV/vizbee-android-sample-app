@@ -55,7 +55,6 @@
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/vizbee_cast_controller_mini_container"
-        android:name="tv.vizbee.api.CastBarFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"

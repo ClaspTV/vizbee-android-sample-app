@@ -14,6 +14,7 @@ dependencyResolutionManagement {
         // [BEGIN] Vizbee Integration
         // ---------------------------
 
+        mavenLocal()
         maven { url 'https://repo.claspws.tv/artifactory/libs' }
 
         // ---------------------------
