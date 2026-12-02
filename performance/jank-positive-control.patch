@@ -1,0 +1,23 @@
+diff --git a/app/src/main/java/tv/vizbee/demo/fragments/VideoGalleryFragment.kt b/app/src/main/java/tv/vizbee/demo/fragments/VideoGalleryFragment.kt
+index 6afa05d..86d0b8d 100644
+--- a/app/src/main/java/tv/vizbee/demo/fragments/VideoGalleryFragment.kt
++++ b/app/src/main/java/tv/vizbee/demo/fragments/VideoGalleryFragment.kt
+@@ -25,6 +25,18 @@ class VideoGalleryFragment : BaseFragment() {
+         val videoAdapter: BaseVideosAdapter? = context?.let { getVideoAdapter(it) }
+         videoAdapter?.setFragmentController(mFragmentController)
+         binding.VideoList.adapter = videoAdapter
++        var scrolling = false
++        binding.VideoList.setOnScrollListener(object : android.widget.AbsListView.OnScrollListener {
++            override fun onScrollStateChanged(view: android.widget.AbsListView?, scrollState: Int) { scrolling = scrollState != android.widget.AbsListView.OnScrollListener.SCROLL_STATE_IDLE }
++            override fun onScroll(view: android.widget.AbsListView?, first: Int, visible: Int, total: Int) {}
++        })
++        val stallHandler = android.os.Handler(android.os.Looper.getMainLooper())
++        stallHandler.postDelayed(object : Runnable {
++            override fun run() {
++                if (scrolling) { android.util.Log.i("PerfStall", "stall 100 ms"); Thread.sleep(100) }
++                stallHandler.postDelayed(this, 500)
++            }
++        }, 500)
+         return binding.getRoot()
+     }
+ 
