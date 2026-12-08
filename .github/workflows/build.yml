@@ -16,7 +16,8 @@ concurrency:
 jobs:
   build:
     name: Build
-    if: ${{ !(github.event.pull_request.user.login == 'VizbeeDeveloper' && startsWith(github.head_ref, 'update/vizbee-sdk-')) }}
+    # The release bot: the Vizbee Release Bot GitHub App, and its old user account until the SDKs release with the App.
+    if: ${{ !(contains(fromJSON('["vizbee-release-bot[bot]", "VizbeeDeveloper"]'), github.event.pull_request.user.login) && startsWith(github.head_ref, 'update/vizbee-sdk-')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
