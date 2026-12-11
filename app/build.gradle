@@ -68,7 +68,7 @@ dependencies {
     // [BEGIN] Vizbee Integration
     // ---------------------------
 
-    implementation 'tv.vizbee:android-sender-sdk:6.9.17'
+    implementation 'tv.vizbee:android-sender-sdk:6.9.18'
 
     // ---------------------------
     // [END] Vizbee Integration
