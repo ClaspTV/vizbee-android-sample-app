@@ -10,7 +10,7 @@ object VideoStoreFactory {
                 "Free HLS video",
                 "elephants",
                 false,
-                "https://commondatastorage.googleapis.com/gtv-videos-bucket/CastVideos/hls/ElephantsDream.m3u8",
+                "https://d2zihajmogu5jn.cloudfront.net/elephantsdream/hls/ed_hd.m3u8",
                 "https://s3.amazonaws.com/vizbee/images/demoapp/elephants_dream.jpg",
                 "HLS"
             ),
@@ -19,26 +19,26 @@ object VideoStoreFactory {
                 "Thousands of years ago, five African tribes war over a meteorite containing the metal vibranium. One warrior ingests a heart-shaped herb affected by the metal and gains superhuman abilities, becoming the first Black Panther.",
                 "tears",
                 false,
-                "https://commondatastorage.googleapis.com/gtv-videos-bucket/CastVideos/hls/TearsOfSteel.m3u8",
-                "https://www.washingtonpost.com/graphics/2019/entertainment/oscar-nominees-movie-poster-design/img/black-panther-web.jpg",
+                "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+                "https://s3.amazonaws.com/vizbee/images/demoapp/20732e42e9cec9dcf99dc305cb6615e3.jpg",
                 "HLS"
             ),
             VideoItem(
                 "Akamai Live Stream",
-                "In 1947, John Nash arrives at Princeton University as a co-recipient, with Martin Hansen, of the Carnegie Scholarship for Mathematics",
+                "Live stream subtitle",
                 "akamai-live-stream",
                 true,
-                "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
-                "https://images.unsplash.com/photo-1604311795833-25e1d5c128c6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=927&q=80",
+                "https://ireplay.tv/test/blender.m3u8",
+                "https://chiefit.me/wp-content/uploads/2018/04/Akamai-Logo835x396.jpg",
                 "Live"
             ),
             VideoItem(
                 "Sintel",
                 "sintel",
-                true,
-                "http://peach.themazzone.com/durian/movies/sintel-2048-surround.mp4",
+                false,
+                "https://www.peach.themazzone.com/durian/movies/sintel-1280-surround.mp4",
                 "https://s3.amazonaws.com/vizbee/images/demoapp/sintel.jpg",
-                "MP4"
+                ""
             )
         )
 }
